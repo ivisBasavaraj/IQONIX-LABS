@@ -12,9 +12,9 @@ export const COMPANY_INFO = {
   learningPhilosophy:
     'Moving past passive textbook recitation through direct mechanical exploration, circuit configuration, aerodynamic analysis, and tactile prototyping. Every unit connects classroom concepts with real-world activities.',
   
-  // Contact details: Using clearly indicated placeholders as required by SRS
-  email: 'contact@iqonixlabs.com',
-  isEmailPlaceholder: true,
+  // Contact details
+  email: 'qonixlabs@gmail.com',
+  isEmailPlaceholder: false,
   phone: '+91 [Phone Number to be confirmed]',
   isPhonePlaceholder: true,
   address: 'Bengaluru / Bangalore, Karnataka, India [Official registered address to be confirmed]',
