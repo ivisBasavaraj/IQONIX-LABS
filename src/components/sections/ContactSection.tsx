@@ -219,11 +219,14 @@ export const ContactSection: React.FC = () => {
                     <div className="text-caption-caps font-bold text-outline">
                       Advisory Desk
                     </div>
-                    <div className="text-body-sm sm:text-body text-on-surface font-semibold">
+                    <a
+                      href={`tel:${COMPANY_INFO.phone.replace(/\s+/g, '')}`}
+                      className="text-body-sm sm:text-body text-on-surface hover:text-primary-container font-semibold transition-colors"
+                    >
                       {COMPANY_INFO.phone}
-                    </div>
-                    <div className="text-caption text-outline mt-0.5">
-                      Direct line to be confirmed
+                    </a>
+                    <div className="text-caption text-primary mt-0.5">
+                      Direct Advisory Line
                     </div>
                   </div>
                 </div>

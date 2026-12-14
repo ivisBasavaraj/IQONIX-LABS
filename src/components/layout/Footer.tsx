@@ -56,7 +56,12 @@ export const Footer: React.FC = () => {
               </div>
               <div className="flex items-center gap-2">
                 <Phone className="w-3.5 h-3.5 text-primary-fixed-dim shrink-0" />
-                <span>{COMPANY_INFO.phone}</span>
+                <a
+                  href={`tel:${COMPANY_INFO.phone.replace(/\s+/g, '')}`}
+                  className="hover:text-white transition-colors"
+                >
+                  {COMPANY_INFO.phone}
+                </a>
               </div>
             </div>
           </div>

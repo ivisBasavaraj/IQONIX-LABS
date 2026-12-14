@@ -15,8 +15,8 @@ export const COMPANY_INFO = {
   // Contact details
   email: 'qonixlabs@gmail.com',
   isEmailPlaceholder: false,
-  phone: '+91 [Phone Number to be confirmed]',
-  isPhonePlaceholder: true,
+  phone: '+91 7996626699',
+  isPhonePlaceholder: false,
   address: 'Bengaluru / Bangalore, Karnataka, India [Official registered address to be confirmed]',
   isAddressPlaceholder: true,
   operatingRegion: 'Bengaluru & Regional Karnataka (Expanding Pan-India)',
