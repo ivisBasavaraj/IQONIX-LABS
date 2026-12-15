@@ -2,21 +2,21 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { Container } from '../common/Container';
-import { AnimatedRobot } from './AnimatedRobot';
+import heroStemImg from '../../assets/images/hero-stem.png';
 
 export const Hero: React.FC = () => {
   return (
     <section
       id="home"
-      className="relative w-full bg-surface-container-low overflow-hidden pt-2 sm:pt-4 lg:pt-5 pb-10 sm:pb-12 lg:pb-14 border-b border-primary-container/10"
+      className="relative w-full bg-surface-container-low/40 overflow-hidden pt-2 sm:pt-4 lg:pt-5 pb-10 sm:pb-12 lg:pb-14 border-b border-primary-container/10"
     >
       {/* Decorative aerospace grid lines */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(23,105,224,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(23,105,224,0.03)_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none" />
 
       <Container className="relative w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-6 lg:gap-8 items-center">
           {/* Hero Text Content (Left Column) */}
-          <div className="lg:col-span-6 flex flex-col items-start space-y-4 sm:space-y-5">
+          <div className="md:col-span-6 lg:col-span-5 flex flex-col items-start space-y-4 sm:space-y-5">
             {/* Pill Tag */}
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-on-tertiary-container border border-primary-container/20 shadow-sm">
               <span className="w-2 h-2 rounded-full bg-primary-container animate-pulse" />
@@ -82,9 +82,18 @@ export const Hero: React.FC = () => {
             </div>
           </div>
 
-          {/* Hero Visual: Interactive 3D Engineering Humanoid Robot (Right Column) */}
-          <div className="lg:col-span-6 relative flex justify-center items-center">
-            <AnimatedRobot className="w-full max-w-[580px]" />
+          {/* Hero Visual: Transparent STEM Education Illustration (Right Column) */}
+          <div className="md:col-span-6 lg:col-span-7 relative flex justify-center items-center">
+            {/* Subtle blue ambient glow behind the visual */}
+            <div
+              className="absolute inset-6 rounded-full bg-gradient-to-tr from-primary-container/15 via-brand-brightBlue/10 to-transparent blur-3xl pointer-events-none"
+              aria-hidden="true"
+            />
+            <img
+              src={heroStemImg}
+              alt="IQONIX LABS futuristic STEM robot, floating learning cards, student, analytics graphics, and robotics project"
+              className="relative w-full h-auto max-h-[380px] sm:max-h-[440px] lg:max-h-[540px] object-contain select-none drop-shadow-[0_14px_30px_rgba(23,105,224,0.12)]"
+            />
           </div>
         </div>
       </Container>
