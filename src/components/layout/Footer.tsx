@@ -6,6 +6,8 @@ import {
   Phone,
   ShieldCheck,
   ArrowUpRight,
+  Calendar,
+  Clock,
   Linkedin,
   Twitter,
   Youtube,
@@ -17,11 +19,11 @@ import { COMPANY_INFO } from '../../utils/constants';
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="w-full bg-inverse-surface border-t border-primary-container/20 text-on-primary-container">
+    <footer className="relative z-10 w-full bg-inverse-surface border-t border-primary-container/20 text-on-primary-container">
       <div className="max-w-[1360px] mx-auto px-5 md:px-10 lg:px-20 py-12 md:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-12 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-6 xl:gap-8 mb-12">
           {/* Brand & Overview */}
-          <div className="lg:col-span-4">
+          <div className="md:col-span-2 lg:col-span-4">
             <Link to="/" className="flex items-center gap-3 mb-4 group">
               <img
                 src="/logo/iqonix-logo.jpg"
@@ -43,7 +45,7 @@ export const Footer: React.FC = () => {
             <div className="flex flex-col gap-2 text-caption text-on-primary-container/70">
               <div className="flex items-start gap-2">
                 <MapPin className="w-3.5 h-3.5 text-primary-fixed-dim shrink-0 mt-0.5" />
-                <span>{COMPANY_INFO.address}</span>
+                <span className="whitespace-pre-line">{COMPANY_INFO.address}</span>
               </div>
               <div className="flex items-center gap-2">
                 <Mail className="w-3.5 h-3.5 text-primary-fixed-dim shrink-0" />
@@ -67,7 +69,7 @@ export const Footer: React.FC = () => {
           </div>
 
           {/* Curriculum & Systems Links */}
-          <div className="lg:col-span-3">
+          <div className="lg:col-span-2">
             <h4 className="text-caption-caps font-bold text-primary-fixed mb-3">
               Curriculum & Systems
             </h4>
@@ -87,7 +89,7 @@ export const Footer: React.FC = () => {
           </div>
 
           {/* Institute Links */}
-          <div className="lg:col-span-3">
+          <div className="lg:col-span-2">
             <h4 className="text-caption-caps font-bold text-primary-fixed mb-3">
               Institute & Access
             </h4>
@@ -106,17 +108,41 @@ export const Footer: React.FC = () => {
             </ul>
           </div>
 
-          {/* Operations Card */}
+          {/* Working Hours */}
+          <div className="lg:col-span-2">
+            <h4 className="text-caption-caps font-bold text-primary-fixed mb-3">
+              Working Hours
+            </h4>
+            <div className="space-y-2.5 text-footer">
+              <div className="flex items-start gap-2">
+                <Calendar className="w-3.5 h-3.5 text-primary-fixed-dim shrink-0 mt-1" />
+                <p className="text-on-primary-container/90 font-medium leading-snug">
+                  Monday – Friday
+                </p>
+              </div>
+              <div className="flex items-start gap-2">
+                <Clock className="w-3.5 h-3.5 text-primary-fixed-dim shrink-0 mt-1" />
+                <p className="text-on-primary-container/85 font-medium leading-snug">
+                  10:00 AM – 6:00 PM
+                </p>
+              </div>
+              <div className="pt-2 border-t border-primary-container/15 text-caption text-on-primary-container/75 leading-snug">
+                Saturday &amp; Sunday – Closed
+              </div>
+            </div>
+          </div>
+
+          {/* Target Framework */}
           <div className="lg:col-span-2">
             <h4 className="text-caption-caps font-bold text-primary-fixed mb-3">
               Target Framework
             </h4>
-            <div className="p-3.5 rounded-xl bg-surface-container-lowest/5 border border-primary-container/20 space-y-2.5">
+            <div className="space-y-2.5">
               <div>
                 <p className="text-caption-caps font-bold text-primary-fixed-dim">
                   Target Cohort
                 </p>
-                <p className="text-caption text-white font-medium mt-0.5">
+                <p className="text-footer text-on-primary-container/90 font-medium mt-0.5">
                   Grades 5 to 10
                 </p>
               </div>
@@ -124,11 +150,11 @@ export const Footer: React.FC = () => {
                 <p className="text-caption-caps font-bold text-primary-fixed-dim">
                   Boards
                 </p>
-                <p className="text-caption text-white font-medium mt-0.5">
+                <p className="text-footer text-on-primary-container/90 font-medium mt-0.5">
                   CBSE & ICSE Syllabi
                 </p>
               </div>
-              <div className="pt-2 border-t border-primary-container/20 flex items-center gap-1.5 text-caption text-primary-fixed-dim font-medium">
+              <div className="pt-2 border-t border-primary-container/15 flex items-center gap-1.5 text-caption text-primary-fixed-dim font-medium">
                 <ShieldCheck className="w-3.5 h-3.5 text-primary-fixed" />
                 <span>Institutional Turnkey</span>
               </div>

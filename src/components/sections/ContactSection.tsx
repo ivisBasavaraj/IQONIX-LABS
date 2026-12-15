@@ -171,7 +171,7 @@ export const ContactSection: React.FC = () => {
   };
 
   return (
-    <section className="py-16 md:py-24 bg-surface-container-low" id="contact">
+    <section className="py-16 md:py-24 bg-surface-container-low/40" id="contact">
       <Container>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
           {/* Sidebar Information Column */}
@@ -240,7 +240,7 @@ export const ContactSection: React.FC = () => {
                     <div className="text-caption-caps font-bold text-outline">
                       Operating Hub
                     </div>
-                    <div className="text-body-sm sm:text-body text-on-surface font-medium leading-snug">
+                    <div className="text-body-sm sm:text-body text-on-surface font-medium leading-snug whitespace-pre-line">
                       {COMPANY_INFO.address}
                     </div>
                     <div className="text-caption text-primary mt-0.5">
