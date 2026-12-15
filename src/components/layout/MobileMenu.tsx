@@ -25,15 +25,15 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose }) => {
     <div className="fixed inset-0 z-50 xl:hidden">
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-on-surface/40 backdrop-blur-sm transition-opacity"
+        className="fixed inset-0 bg-on-surface/35 backdrop-blur-md transition-opacity"
         onClick={onClose}
         aria-hidden="true"
       />
 
       {/* Drawer */}
-      <div className="fixed inset-y-0 right-0 w-full max-w-sm bg-surface-container-lowest shadow-2xl flex flex-col z-10 border-l border-primary-container/15">
+      <div className="fixed inset-y-0 right-0 w-full max-w-sm bg-white/80 backdrop-blur-2xl backdrop-saturate-150 shadow-[-12px_0_40px_rgba(0,27,64,0.14)] flex flex-col z-10 border-l border-white/75">
         {/* Header */}
-        <div className="h-20 px-6 flex items-center justify-between border-b border-primary-container/15">
+        <div className="h-20 px-6 flex items-center justify-between border-b border-primary-container/15 bg-white/40">
           <Link to="/" onClick={onClose} className="flex items-center gap-3">
             <img
               src="/logo/iqonix-logo.jpg"
