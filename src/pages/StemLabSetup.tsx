@@ -57,7 +57,7 @@ export const StemLabSetup: React.FC = () => {
       <StemLabSection />
 
       {/* Spatial Zoning Blueprint */}
-      <section className="py-14 bg-surface-bright">
+      <section className="py-14 bg-surface-bright/40">
         <Container>
           <div className="max-w-2xl mb-10">
             <span className="text-caption-caps font-bold text-primary block mb-1.5">

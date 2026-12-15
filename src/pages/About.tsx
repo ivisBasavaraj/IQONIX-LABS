@@ -33,7 +33,7 @@ export const About: React.FC = () => {
       <AboutSection showExtendedInfo={true} />
 
       {/* Detailed Learning Philosophy Section */}
-      <section className="py-14 bg-surface-container-low border-y border-primary-container/10">
+      <section className="py-14 bg-surface-container-low/40 border-y border-primary-container/10">
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-6 space-y-4">
@@ -89,7 +89,7 @@ export const About: React.FC = () => {
       <LearningApproach />
 
       {/* Institutional Focus & Open Items Notice */}
-      <section className="py-14 bg-surface-bright">
+      <section className="py-14 bg-surface-bright/40">
         <Container>
           <div className="p-6 md:p-8 rounded-3xl bg-surface-container-lowest border border-primary-container/15 shadow-sm max-w-4xl mx-auto">
             <div className="flex items-center gap-2.5 mb-3">

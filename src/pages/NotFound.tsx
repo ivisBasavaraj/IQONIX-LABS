@@ -9,7 +9,7 @@ export const NotFound: React.FC = () => {
   }, []);
 
   return (
-    <div className="py-24 md:py-32 bg-surface text-center">
+    <div className="py-24 md:py-32 bg-surface/40 text-center">
       <Container>
         <div className="max-w-lg mx-auto p-8 md:p-12 rounded-3xl bg-surface-container-lowest border border-primary-container/20 shadow-xl">
           <div className="w-16 h-16 rounded-2xl bg-on-tertiary-container text-primary-container flex items-center justify-center mx-auto mb-6">

@@ -34,7 +34,7 @@ export const LearningApproach: React.FC = () => {
   ];
 
   return (
-    <section className="py-16 md:py-24 bg-surface-bright" id="learning-approach">
+    <section className="py-16 md:py-24 bg-surface-bright/40" id="learning-approach">
       <Container>
         <SectionHeading
           tag="Methodology In Practice"

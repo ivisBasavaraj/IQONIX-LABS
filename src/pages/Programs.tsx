@@ -62,7 +62,7 @@ export const Programs: React.FC = () => {
       <ProgramsSection showFullDetails={true} />
 
       {/* School Customization Callout */}
-      <section className="py-14 bg-surface-bright">
+      <section className="py-14 bg-surface-bright/40">
         <Container>
           <div className="p-7 md:p-10 rounded-3xl bg-inverse-surface text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
             <div className="max-w-xl">

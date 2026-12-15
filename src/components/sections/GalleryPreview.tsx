@@ -27,7 +27,7 @@ export const GalleryPreview: React.FC<GalleryPreviewProps> = ({ isFullPage = fal
   });
 
   return (
-    <section className="py-16 md:py-24 bg-surface-container-low" id="gallery">
+    <section className="py-16 md:py-24 bg-surface-container-low/40" id="gallery">
       <Container>
         {/* Header with Title and Filter Buttons */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-5">

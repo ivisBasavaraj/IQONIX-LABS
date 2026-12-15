@@ -39,7 +39,7 @@ export const LearningApproachPreview: React.FC = () => {
   ];
 
   return (
-    <section className="py-16 md:py-24 bg-surface-bright relative border-b border-primary-container/10">
+    <section className="py-16 md:py-24 bg-surface-bright/40 relative border-b border-primary-container/10">
       <Container>
         <SectionHeading
           tag="Pedagogical Philosophy"

@@ -9,7 +9,7 @@ export const PrivacyPolicy: React.FC = () => {
   }, []);
 
   return (
-    <div className="py-12 md:py-20 bg-surface">
+    <div className="py-12 md:py-20 bg-surface/40">
       <Container>
         <div className="max-w-3xl mx-auto">
           {/* Header */}

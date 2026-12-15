@@ -41,7 +41,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ showExtendedInfo = f
   ];
 
   return (
-    <section className="py-16 md:py-24 bg-surface-bright relative" id="about-us">
+    <section className="py-16 md:py-24 bg-surface-bright/40 relative" id="about-us">
       <span id="about" className="absolute -top-20" aria-hidden="true" />
       <Container>
         <SectionHeading

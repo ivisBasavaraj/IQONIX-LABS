@@ -11,7 +11,7 @@ interface ProgramsSectionProps {
 
 export const ProgramsSection: React.FC<ProgramsSectionProps> = ({ showFullDetails = false }) => {
   return (
-    <section className="py-16 md:py-24 bg-surface-container-low" id="programs">
+    <section className="py-16 md:py-24 bg-surface-container-low/40" id="programs">
       <Container>
         <SectionHeading
           tag="Curriculum Modules"

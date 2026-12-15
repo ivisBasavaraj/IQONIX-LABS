@@ -13,7 +13,7 @@ export const BlogPreview: React.FC<BlogPreviewProps> = ({ isFullListing = false 
   const postsToDisplay = isFullListing ? BLOG_POSTS : BLOG_POSTS.slice(0, 4);
 
   return (
-    <section className="py-16 md:py-24 bg-surface-bright" id="blog">
+    <section className="py-16 md:py-24 bg-surface-bright/40" id="blog">
       <Container>
         <SectionHeading
           tag="Insights & Updates"

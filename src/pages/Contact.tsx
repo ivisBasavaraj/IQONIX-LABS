@@ -29,7 +29,7 @@ export const Contact: React.FC = () => {
       <ContactSection />
 
       {/* Consultation FAQ / What to Expect */}
-      <section className="py-14 bg-surface-bright">
+      <section className="py-14 bg-surface-bright/40">
         <Container>
           <div className="max-w-3xl mx-auto">
             <div className="flex items-center gap-2 mb-2">
