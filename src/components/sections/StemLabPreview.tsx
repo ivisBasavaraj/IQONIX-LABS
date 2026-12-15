@@ -1,7 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Cpu, BookOpen, Wrench, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { Cpu, BookOpen, Wrench, ArrowRight } from 'lucide-react';
 import { Container } from '../common/Container';
+import { SectionHeading } from '../common/SectionHeading';
+import stemLabImg from '../../assets/images/stem-lab-workstation.png';
 
 export const StemLabPreview: React.FC = () => {
   const highlights = [
@@ -26,22 +28,28 @@ export const StemLabPreview: React.FC = () => {
   ];
 
   return (
-    <section className="py-16 md:py-24 bg-surface-container-low relative border-b border-primary-container/10">
+    <section className="py-16 md:py-24 bg-surface-container-low/40 relative border-b border-primary-container/10">
       <Container>
+        <SectionHeading
+          tag="Infrastructure & Turnkey Solutions"
+          title="STEM Lab Solutions Engineered for Schools"
+          description="We help institutions design, build, and operate dedicated practical STEM labs. By uniting tactile engineering hardware with structured lesson plans and on-site teacher development, your students engage with technology through systematic experimentation."
+        />
+
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           {/* Visual Side */}
-          <div className="lg:col-span-5 order-2 lg:order-1">
+          <div className="lg:col-span-5">
             <div className="relative rounded-3xl overflow-hidden border border-primary-container/20 shadow-xl bg-surface-container-lowest p-2.5">
-              <div className="relative rounded-2xl overflow-hidden aspect-[4/3] bg-surface-container">
+              <div className="relative rounded-2xl overflow-hidden bg-gradient-to-b from-[#f8faff] via-[#eef4ff] to-[#e4edff] pt-3 px-2 pb-20 sm:pb-24">
                 <img
-                  src="https://images.unsplash.com/photo-1581092335397-9583fe92d232?auto=format&fit=crop&w=1000&q=80"
-                  alt="Modern school STEM laboratory installation with modular lab tables"
-                  className="w-full h-full object-cover"
+                  src={stemLabImg}
+                  alt="IQONIX LABS STEM and robotics laboratory workstation with mentor and students"
+                  className="w-full h-auto max-h-[300px] sm:max-h-[340px] object-contain mx-auto drop-shadow-[0_12px_24px_rgba(23,105,224,0.14)]"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
-                
+                <div className="absolute inset-0 bg-gradient-to-t from-primary-container/10 via-transparent to-transparent pointer-events-none" />
+
                 {/* Floating Telemetry Tag */}
-                <div className="absolute bottom-4 left-4 right-4 bg-surface-container-lowest/95 backdrop-blur-md p-3.5 rounded-xl border border-primary-container/20 shadow-md">
+                <div className="absolute bottom-3.5 left-3.5 right-3.5 bg-surface-container-lowest/95 backdrop-blur-md p-3.5 rounded-xl border border-primary-container/20 shadow-md">
                   <div className="flex items-center justify-between text-caption-caps font-bold text-primary mb-1">
                     <span>Lab Infrastructure</span>
                     <span className="text-on-surface-variant font-normal">CBSE / ICSE Ready</span>
@@ -71,21 +79,9 @@ export const StemLabPreview: React.FC = () => {
           </div>
 
           {/* Content Side */}
-          <div className="lg:col-span-7 order-1 lg:order-2 space-y-6">
-            <div>
-              <span className="text-caption-caps font-bold text-primary block mb-2">
-                Infrastructure & Turnkey Solutions
-              </span>
-              <h2 className="text-section-title font-bold text-on-surface tracking-tight">
-                STEM Lab Solutions Engineered for Schools
-              </h2>
-              <p className="mt-3 text-body text-on-surface-variant leading-relaxed max-w-2xl">
-                We help institutions design, build, and operate dedicated practical STEM labs. By uniting tactile engineering hardware with structured lesson plans and on-site teacher development, your students engage with technology through systematic experimentation.
-              </p>
-            </div>
-
+          <div className="lg:col-span-7 space-y-6">
             {/* 3 Core Highlights */}
-            <div className="space-y-4 pt-1">
+            <div className="space-y-4">
               {highlights.map((h, i) => {
                 const Icon = h.icon;
                 return (
