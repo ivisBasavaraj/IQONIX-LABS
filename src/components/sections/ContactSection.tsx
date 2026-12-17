@@ -1,8 +1,12 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import emailjs from '@emailjs/browser';
 import { Mail, Phone, MapPin, Send, CheckCircle2, AlertCircle, ShieldCheck } from 'lucide-react';
 import { Container } from '../common/Container';
 import { COMPANY_INFO } from '../../utils/constants';
+
+const SUBMISSION_COOLDOWN_MS = 15000;
+const THROTTLE_STORAGE_KEY = 'iqonix_last_enquiry_ts';
 
 interface FormData {
   name: string;
@@ -15,6 +19,7 @@ interface FormData {
   preferredMethod: string;
   message: string;
   consent: boolean;
+  website: string; // Honeypot field for spam protection
 }
 
 interface FormErrors {
@@ -41,7 +46,9 @@ export const ContactSection: React.FC = () => {
     preferredMethod: 'Email',
     message: '',
     consent: false,
+    website: '',
   });
+  const lastSubmitTimeRef = useRef<number>(0);
 
   useEffect(() => {
     const type = searchParams.get('type') || searchParams.get('interest');
@@ -61,7 +68,6 @@ export const ContactSection: React.FC = () => {
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
-  const [submittedName, setSubmittedName] = useState('');
 
   const validate = (): boolean => {
     const newErrors: FormErrors = {};
@@ -134,19 +140,89 @@ export const ContactSection: React.FC = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
+    // Prevent duplicate concurrent submissions
+    if (isSubmitting) {
+      return;
+    }
+
+    // Silently ignore automated spam submissions filling the hidden honeypot field
+    if (formData.website.trim() !== '') {
+      return;
+    }
+
     if (!validate()) {
       return;
     }
 
+    // Client-side submission throttling
+    const now = Date.now();
+    let storedTs = 0;
+    try {
+      const rawTs = sessionStorage.getItem(THROTTLE_STORAGE_KEY);
+      if (rawTs) {
+        storedTs = Number(rawTs) || 0;
+      }
+    } catch {
+      // Ignore storage access errors in restricted browsing contexts
+    }
+    const lastSentAt = Math.max(lastSubmitTimeRef.current, storedTs);
+    if (lastSentAt > 0 && now - lastSentAt < SUBMISSION_COOLDOWN_MS) {
+      const waitSeconds = Math.ceil((SUBMISSION_COOLDOWN_MS - (now - lastSentAt)) / 1000);
+      setErrors({
+        submit: `Please wait ${waitSeconds} second${waitSeconds === 1 ? '' : 's'} before submitting another enquiry.`,
+      });
+      return;
+    }
+
+    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+
+    if (!serviceId || !templateId || !publicKey) {
+      setErrors({
+        submit: 'Email service configuration is missing. Please contact us directly via email or phone.',
+      });
+      return;
+    }
+
     setIsSubmitting(true);
+    setErrors((prev) => ({ ...prev, submit: undefined }));
 
     try {
-      // Future backend API handler interface
-      // In accordance with SRS rules: backend APIs are out-of-scope for initial frontend build.
-      // Ready for seamless hookup to POST /api/enquiries.
-      await new Promise((resolve) => setTimeout(resolve, 900));
+      const templateParams = {
+        full_name: formData.name.trim(),
+        institution_name: formData.organization.trim(),
+        role_designation: formData.role.trim() || '',
+        city_state: formData.city.trim(),
+        official_email: formData.email.trim(),
+        contact_phone: formData.phone.trim(),
+        primary_interest: formData.interestArea,
+        preferred_contact_method: formData.preferredMethod || '',
+        additional_details: formData.message.trim() || '',
+        consent: formData.consent ? 'Yes' : '',
+      };
 
-      setSubmittedName(formData.name.trim());
+      const response = await emailjs.send(
+        serviceId,
+        templateId,
+        templateParams,
+        {
+          publicKey,
+        }
+      );
+
+      if (response.status !== 200) {
+        throw new Error('Unexpected response while submitting enquiry.');
+      }
+
+      const sentAt = Date.now();
+      lastSubmitTimeRef.current = sentAt;
+      try {
+        sessionStorage.setItem(THROTTLE_STORAGE_KEY, String(sentAt));
+      } catch {
+        // Ignore storage write errors
+      }
+
       setIsSuccess(true);
       setFormData({
         name: '',
@@ -159,11 +235,19 @@ export const ContactSection: React.FC = () => {
         preferredMethod: 'Email',
         message: '',
         consent: false,
+        website: '',
       });
       setErrors({});
-    } catch {
+    } catch (error: unknown) {
+      const detail =
+        typeof error === 'object' && error !== null && 'text' in error && typeof (error as { text?: unknown }).text === 'string'
+          ? (error as { text: string }).text
+          : null;
+
       setErrors({
-        submit: 'Unable to dispatch enquiry at this moment. Please reach out via email directly.',
+        submit: detail
+          ? `Unable to submit your enquiry right now (${detail}). Please try again or reach out via email directly.`
+          : 'Unable to submit your enquiry right now. Please check your connection and try again, or reach out via email directly.',
       });
     } finally {
       setIsSubmitting(false);
@@ -282,7 +366,7 @@ export const ContactSection: React.FC = () => {
                     Enquiry Details Received
                   </h4>
                   <p className="text-sm text-on-surface-variant max-w-md mx-auto leading-relaxed mb-6">
-                    Thank you, <strong>{submittedName}</strong>. Your consultation request has been prepared for the IQONIX LABS academic team. Our advisors will reach out to discuss curriculum alignment and lab space planning.
+                    Thank you! Your enquiry has been submitted successfully. Our team will contact you.
                   </p>
                   <button
                     type="button"
@@ -293,7 +377,24 @@ export const ContactSection: React.FC = () => {
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
+                <form onSubmit={handleSubmit} noValidate className="relative flex flex-col gap-5">
+                  {/* Hidden honeypot input for basic automated spam deterrence */}
+                  <div
+                    className="absolute -left-[9999px] w-0 h-0 opacity-0 pointer-events-none overflow-hidden"
+                    aria-hidden="true"
+                  >
+                    <label htmlFor="website">Website</label>
+                    <input
+                      id="website"
+                      name="website"
+                      type="text"
+                      value={formData.website}
+                      onChange={handleChange}
+                      tabIndex={-1}
+                      autoComplete="off"
+                    />
+                  </div>
+
                   {errors.submit && (
                     <div className="p-3.5 rounded-xl bg-error-container/40 border border-error/30 text-error flex items-center gap-2 text-xs">
                       <AlertCircle className="w-4 h-4 shrink-0" />
@@ -532,7 +633,7 @@ export const ContactSection: React.FC = () => {
                     {isSubmitting ? (
                       <>
                         <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                        <span>Processing Consultation Request...</span>
+                        <span>Sending...</span>
                       </>
                     ) : (
                       <>
