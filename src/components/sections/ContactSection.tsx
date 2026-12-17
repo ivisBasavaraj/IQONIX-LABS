@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { useSearchParams } from 'react-router-dom';
 import emailjs from '@emailjs/browser';
-import { Mail, Phone, MapPin, Send, CheckCircle2, AlertCircle, ShieldCheck } from 'lucide-react';
+import { Mail, Phone, MapPin, Send, CheckCircle2, AlertCircle, ShieldCheck, X } from 'lucide-react';
 import { Container } from '../common/Container';
 import { COMPANY_INFO } from '../../utils/constants';
 
@@ -68,6 +69,26 @@ export const ContactSection: React.FC = () => {
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [isPrivacyModalOpen, setIsPrivacyModalOpen] = useState(false);
+
+  useEffect(() => {
+    if (!isPrivacyModalOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsPrivacyModalOpen(false);
+      }
+    };
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isPrivacyModalOpen]);
 
   const validate = (): boolean => {
     const newErrors: FormErrors = {};
@@ -613,9 +634,17 @@ export const ContactSection: React.FC = () => {
                       />
                       <label htmlFor="consent" className="text-caption text-on-surface-variant leading-relaxed select-none">
                         I consent to IQONIX LABS contacting our institution regarding STEM programs, demonstrations, and lab setup proposals in accordance with the{' '}
-                        <a href="/privacy-policy" className="text-primary-container underline hover:text-secondary-container">
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            setIsPrivacyModalOpen(true);
+                          }}
+                          className="text-primary-container underline hover:text-secondary-container cursor-pointer font-medium"
+                        >
                           Privacy Policy
-                        </a>
+                        </button>
                         . <span className="text-error">*</span>
                       </label>
                     </div>
@@ -648,6 +677,133 @@ export const ContactSection: React.FC = () => {
           </div>
         </div>
       </Container>
+
+      {/* Privacy Policy Modal Popup rendered via portal above navbar stacking context */}
+      {isPrivacyModalOpen &&
+        createPortal(
+          <div
+            className="fixed inset-0 z-[60] flex items-center justify-center px-4 pt-24 pb-6 sm:pt-28 sm:pb-8 bg-on-surface/50 backdrop-blur-sm"
+            onClick={() => setIsPrivacyModalOpen(false)}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="privacy-modal-title"
+          >
+            <div
+              className="relative w-full max-w-lg max-h-[calc(100vh-8.5rem)] sm:max-h-[calc(100vh-10rem)] flex flex-col rounded-2xl bg-surface-container-lowest border border-primary-container/20 shadow-2xl overflow-hidden"
+              onClick={(e) => e.stopPropagation()}
+            >
+            {/* Modal Header */}
+            <div className="px-6 py-4 bg-surface-container-low/70 border-b border-primary-container/15 flex items-center justify-between gap-4 shrink-0">
+              <div className="flex items-center gap-2.5">
+                <div className="w-8 h-8 rounded-lg bg-on-tertiary-container text-primary-container flex items-center justify-center border border-primary-container/15">
+                  <ShieldCheck className="w-4 h-4" />
+                </div>
+                <h3
+                  id="privacy-modal-title"
+                  className="text-card-title font-bold text-on-surface tracking-tight"
+                >
+                  Privacy Policy
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsPrivacyModalOpen(false)}
+                className="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors cursor-pointer"
+                aria-label="Close Privacy Policy"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* Scrollable Modal Body */}
+            <div className="flex-1 overflow-y-auto px-6 py-5 space-y-4 text-body-sm text-on-surface-variant leading-relaxed">
+              <p>
+                IQONIX LABS respects your privacy and is committed to protecting the information you share through our website.
+              </p>
+
+              <div>
+                <h4 className="text-body font-semibold text-on-surface mb-1">
+                  Information We Collect
+                </h4>
+                <p>
+                  We may collect your name, institution name, designation, location, email address, phone number and enquiry details.
+                </p>
+              </div>
+
+              <div>
+                <h4 className="text-body font-semibold text-on-surface mb-1">
+                  How We Use Your Information
+                </h4>
+                <p>
+                  We use this information to respond to enquiries, discuss STEM programs, demonstrations and lab setup requirements, and communicate regarding your requests.
+                </p>
+              </div>
+
+              <div>
+                <h4 className="text-body font-semibold text-on-surface mb-1">
+                  Information Sharing
+                </h4>
+                <p>
+                  We do not sell your personal information. Enquiry details are processed through EmailJS and our connected email service to deliver notifications to{' '}
+                  <a
+                    href="mailto:iqonixlabs@gmail.com"
+                    className="text-primary-container underline hover:text-secondary-container font-medium"
+                  >
+                    iqonixlabs@gmail.com
+                  </a>
+                  .
+                </p>
+              </div>
+
+              <div>
+                <h4 className="text-body font-semibold text-on-surface mb-1">
+                  Data Security
+                </h4>
+                <p>
+                  We take reasonable measures to protect submitted information. However, no electronic transmission can be guaranteed completely secure.
+                </p>
+              </div>
+
+              <div>
+                <h4 className="text-body font-semibold text-on-surface mb-1">
+                  Your Privacy Choices
+                </h4>
+                <p>
+                  You may request access, correction or deletion of your submitted information by contacting us.
+                </p>
+              </div>
+
+              <div className="p-4 rounded-xl bg-surface-container-low/60 border border-primary-container/15 space-y-1">
+                <h4 className="text-body font-semibold text-on-surface">
+                  Contact Us
+                </h4>
+                <p className="font-semibold text-on-surface">IQONIX LABS</p>
+                <p>
+                  Email:{' '}
+                  <a
+                    href="mailto:iqonixlabs@gmail.com"
+                    className="text-primary-container underline hover:text-secondary-container"
+                  >
+                    iqonixlabs@gmail.com
+                  </a>
+                </p>
+                <p>
+                  Website:{' '}
+                  <a
+                    href="https://iqonixlabs.io"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-primary-container underline hover:text-secondary-container"
+                  >
+                    https://iqonixlabs.io
+                  </a>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>,
+        document.body
+      )}
     </section>
   );
 };
